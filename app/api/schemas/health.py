@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 
+
 class HealthResponse(BaseModel):
     """Response body for GET/health."""
 
@@ -7,4 +8,3 @@ class HealthResponse(BaseModel):
     app: str
     version: str
     environment: str
-    

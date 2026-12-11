@@ -7,6 +7,7 @@ from app.core.config import Settings, get_settings
 
 router = APIRouter(tags=["health"])
 
+
 @router.get("/health")
 def health(settings: Annotated[Settings, Depends(get_settings)]) -> HealthResponse:
     """Report that the service is running, with basic build information."""

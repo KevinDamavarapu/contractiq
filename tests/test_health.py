@@ -5,6 +5,7 @@ from app.main import app
 
 client = TestClient(app)
 
+
 def test_health_returns_ok() -> None:
     response = client.get("/health")
 
@@ -12,6 +13,7 @@ def test_health_returns_ok() -> None:
     body = response.json()
     assert body["status"] == "ok"
     assert set(body) == {"status", "app", "version", "environment"}
+
 
 def test_health_reports_injected_settings() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(environment="test")
