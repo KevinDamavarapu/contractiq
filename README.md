@@ -23,6 +23,7 @@ English, and get answers with citations to the exact source passages.
 
 **Dataset:** [CUAD](https://www.atticusprojectai.org/cuad), 510 commercial
 contracts labeled by lawyers for 41 clause types.
+An 8-document sample is included in [data/sample](data/sample/).
 
 ## Tech stack
 
