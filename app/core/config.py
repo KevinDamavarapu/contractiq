@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
     embedding_batch_size: int = Field(default=32, ge=1)
     embedding_device: Literal["cpu", "cuda", "mps"] = "cpu"
+    embedding_query_prefix: str = "Represent this sentence for searching relevant passages: "
 
 
 @lru_cache
