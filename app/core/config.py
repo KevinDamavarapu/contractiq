@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     llm_api_key: SecretStr | None = None
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+    embedding_batch_size: int = Field(default=32, ge=1)
+    embedding_device: Literal["cpu", "cuda", "mps"] = "cpu"
 
 
 @lru_cache
