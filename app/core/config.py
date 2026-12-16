@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     embedding_device: Literal["cpu", "cuda", "mps"] = "cpu"
     embedding_query_prefix: str = "Represent this sentence for searching relevant passages: "
 
+    chunk_size: int = Field(default=1000, ge=1)
+    chunk_overlap: int = Field(default=100, ge=0)
+    chroma_path: str = "chroma_db"
+    chroma_collection: str = "contract_chunks"
+
 
 @lru_cache
 def get_settings() -> Settings:
