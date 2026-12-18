@@ -3,6 +3,7 @@ from chromadb.config import Settings as ChromaSettings
 
 from app.core.config import Settings
 from app.ingestion.models import Chunk
+from app.retrieval.models import SearchResult
 
 
 class VectorStore:
@@ -46,6 +47,29 @@ class VectorStore:
             return self._collection.count()
         return len(self._collection.get(where={"doc_id": doc_id}, include=[])["ids"])
 
+    def search(
+        self, query_vector: list[float], k: int, doc_id: str | None = None
+    ) -> list[SearchResult]:
+        """The k chunks closest to query_vector, best first, optionally within one document."""
+        if k < 1:
+            raise ValueError("k must be at least 1")
+        result = self._collection.query(
+            query_embeddings=[query_vector],
+            n_results=k,
+            where={"doc_id": doc_id} if doc_id is not None else None,
+            include=["documents", "metadatas", "distances"],
+        )
+        return [
+            _to_result(chunk_id, text, metadata, distance)
+            for chunk_id, text, metadata, distance in zip(
+                result["ids"][0],
+                result["documents"][0],
+                result["metadatas"][0],
+                result["distances"][0],
+                strict=True,
+            )
+        ]
+
 
 def _metadata(chunk: Chunk, filename: str) -> dict[str, str | int]:
     """Chroma rejects None values, so page keys are only set for paginated formats."""
@@ -60,3 +84,18 @@ def _metadata(chunk: Chunk, filename: str) -> dict[str, str | int]:
         metadata["page_start"] = chunk.page_start
         metadata["page_end"] = chunk.page_end
     return metadata
+
+
+def _to_result(chunk_id: str, text: str, metadata: dict, distance: float) -> SearchResult:
+    """Chroma's cosine distance is 1 - similarity; turn it back into a similarity score."""
+    return SearchResult(
+        chunk_id=chunk_id,
+        doc_id=metadata["doc_id"],
+        filename=metadata["filename"],
+        text=text,
+        score=1.0 - distance,
+        start_char=metadata["start_char"],
+        end_char=metadata["end_char"],
+        page_start=metadata.get("page_start"),
+        page_end=metadata.get("page_end"),
+    )

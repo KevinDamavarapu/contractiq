@@ -127,3 +127,47 @@ def test_store_accepts_chunks_without_pages(store):
     )
 
     assert store.count("doc_a") == 2
+
+
+def test_search_returns_nearest_chunks_best_first(store):
+    chunks = make_chunks("doc-a", 3)
+    vectors = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    store.replace_document("doc-a", "a.pdf", chunks, vectors)
+
+    results = store.search([0.9, 0.1, 0.0], k=2)
+
+    assert [r.chunk_id for r in results] == ["doc-a:0", "doc-a:1"]
+    assert results[0].score > results[1].score
+
+
+def test_search_score_is_cosine_similarity(store):
+    store.replace_document("doc-a", "a.pdf", make_chunks("doc-a", 1), [[1.0, 0.0, 0.0]])
+
+    [result] = store.search([1.0, 0.0, 0.0], k=1)
+
+    assert result.score == pytest.approx(1.0, abs=1e-4)
+
+
+def test_search_can_be_limited_to_one_document(store):
+    store.replace_document("doc-a", "a.pdf", make_chunks("doc-a", 1), [[1.0, 0.0, 0.0]])
+    store.replace_document("doc-b", "b.pdf", make_chunks("doc-b", 1), [[0.9, 0.1, 0.0]])
+
+    results = store.search([1.0, 0.0, 0.0], k=5, doc_id="doc-b")
+
+    assert [r.doc_id for r in results] == ["doc-b"]
+
+
+def test_search_result_carries_offsets_and_filename(store):
+    [chunk] = make_chunks("doc-a", 1)
+    store.replace_document("doc-a", "a.pdf", [chunk], [[1.0, 0.0, 0.0]])
+
+    [result] = store.search([1.0, 0.0, 0.0], k=1)
+
+    assert result.filename == "a.pdf"
+    assert (result.start_char, result.end_char) == (chunk.start_char, chunk.end_char)
+    assert result.text == chunk.text
+
+
+def test_search_rejects_k_below_one(store):
+    with pytest.raises(ValueError):
+        store.search([1.0, 0.0, 0.0], k=0)
