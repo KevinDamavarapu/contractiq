@@ -4,6 +4,8 @@ from docx import Document
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
+from app.ingestion.models import Chunk
+
 _FONT = DictionaryObject(
     {
         NameObject("/Type"): NameObject("/Font"),
@@ -45,3 +47,29 @@ def make_docx(paragraphs: list[str], table: list[list[str]] | None = None) -> by
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()
+
+
+def make_chunks(doc_id: str, count: int, with_pages: bool = True) -> list[Chunk]:
+    """Build valid chunks directly, without loading or chunking a real document."""
+    chunks = []
+    for i in range(count):
+        text = f"Clause {i} of {doc_id}."
+        start = i * 100
+        page = 1 if with_pages else None
+        chunks.append(
+            Chunk(
+                doc_id=doc_id,
+                chunk_index=i,
+                text=text,
+                start_char=start,
+                end_char=start + len(text),
+                page_start=page,
+                page_end=page,
+            )
+        )
+    return chunks
+
+
+def fake_vectors(count: int) -> list[list[float]]:
+    """Small distinct vectors; the store does not care where vectors come from."""
+    return [[1.0, float(i), 0.5] for i in range(count)]

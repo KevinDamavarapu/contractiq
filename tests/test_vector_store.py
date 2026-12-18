@@ -1,44 +1,7 @@
 import pytest
 
-from app.core.config import Settings
-from app.ingestion.models import Chunk
 from app.storage.vector_store import VectorStore, _metadata
-
-
-def make_chunks(doc_id: str, count: int, with_pages: bool = True) -> list[Chunk]:
-    """Build valid chunks directly, without loading or chunking a real document."""
-    chunks = []
-    for i in range(count):
-        text = f"Clause {i} of {doc_id}."
-        start = i * 100
-        page = 1 if with_pages else None
-        chunks.append(
-            Chunk(
-                doc_id=doc_id,
-                chunk_index=i,
-                text=text,
-                start_char=start,
-                end_char=start + len(text),
-                page_start=page,
-                page_end=page,
-            )
-        )
-    return chunks
-
-
-def fake_vectors(count: int) -> list[list[float]]:
-    """Small distinct vectors; the store does not care where vectors come from."""
-    return [[1.0, float(i), 0.5] for i in range(count)]
-
-
-@pytest.fixture
-def settings(tmp_path) -> Settings:
-    return Settings(chroma_path=str(tmp_path), chroma_collection="test_chunks")
-
-
-@pytest.fixture
-def store(settings) -> VectorStore:
-    return VectorStore(settings)
+from tests.factories import fake_vectors, make_chunks
 
 
 def test_replace_document_stores_one_record_per_chunk(store):
