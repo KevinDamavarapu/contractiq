@@ -1,3 +1,5 @@
+from typing import Protocol
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -15,3 +17,9 @@ class SearchResult(BaseModel):
     end_char: int
     page_start: int | None = None
     page_end: int | None = None
+
+
+class Retriever(Protocol):
+    """Anything that ranks chunks for a query; higher score is better."""
+
+    def retrieve(self, query: str, k: int, doc_id: str | None = None) -> list[SearchResult]: ...
