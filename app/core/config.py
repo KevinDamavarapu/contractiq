@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     chunk_overlap: int = Field(default=100, ge=0)
     chroma_path: str = "chroma_db"
     chroma_collection: str = "contract_chunks"
+    reranker_model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = Field(default=20, ge=1)
 
 
 @lru_cache
