@@ -59,8 +59,9 @@ class VectorStore:
             where={"doc_id": doc_id} if doc_id is not None else None,
             include=["documents", "metadatas", "distances"],
         )
+        # Chroma's cosine distance is 1 - similarity; turn it back into a similarity.
         return [
-            _to_result(chunk_id, text, metadata, distance)
+            _to_result(chunk_id, text, metadata, 1.0 - distance)
             for chunk_id, text, metadata, distance in zip(
                 result["ids"][0],
                 result["documents"][0],
@@ -69,6 +70,21 @@ class VectorStore:
                 strict=True,
             )
         ]
+
+    def get_chunks(self, doc_id: str | None = None) -> list[SearchResult]:
+        """Every stored chunk, in document order, optionally for one document.
+
+        These are not ranked, so score is 0.0 and means nothing.
+        """
+        result = self._collection.get(
+            where={"doc_id": doc_id} if doc_id is not None else None,
+            include=["documents", "metadatas"],
+        )
+        rows = sorted(
+            zip(result["ids"], result["documents"], result["metadatas"], strict=True),
+            key=lambda row: (row[2]["doc_id"], row[2]["chunk_index"]),
+        )
+        return [_to_result(chunk_id, text, metadata, 0.0) for chunk_id, text, metadata in rows]
 
 
 def _metadata(chunk: Chunk, filename: str) -> dict[str, str | int]:
@@ -86,14 +102,13 @@ def _metadata(chunk: Chunk, filename: str) -> dict[str, str | int]:
     return metadata
 
 
-def _to_result(chunk_id: str, text: str, metadata: dict, distance: float) -> SearchResult:
-    """Chroma's cosine distance is 1 - similarity; turn it back into a similarity score."""
+def _to_result(chunk_id: str, text: str, metadata: dict, score: float) -> SearchResult:
     return SearchResult(
         chunk_id=chunk_id,
         doc_id=metadata["doc_id"],
         filename=metadata["filename"],
         text=text,
-        score=1.0 - distance,
+        score=score,
         start_char=metadata["start_char"],
         end_char=metadata["end_char"],
         page_start=metadata.get("page_start"),

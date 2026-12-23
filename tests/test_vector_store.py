@@ -134,3 +134,43 @@ def test_search_result_carries_offsets_and_filename(store):
 def test_search_rejects_k_below_one(store):
     with pytest.raises(ValueError):
         store.search([1.0, 0.0, 0.0], k=0)
+
+
+def test_get_chunks_returns_every_chunk_in_document_order(store):
+    store.replace_document("doc-b", "b.pdf", make_chunks("doc-b", 2), fake_vectors(2))
+    store.replace_document("doc-a", "a.pdf", make_chunks("doc-a", 3), fake_vectors(3))
+
+    results = store.get_chunks()
+
+    assert [r.chunk_id for r in results] == [
+        "doc-a:0",
+        "doc-a:1",
+        "doc-a:2",
+        "doc-b:0",
+        "doc-b:1",
+    ]
+
+
+def test_get_chunks_can_be_limited_to_one_document(store):
+    store.replace_document("doc-a", "a.pdf", make_chunks("doc-a", 3), fake_vectors(3))
+    store.replace_document("doc-b", "b.pdf", make_chunks("doc-b", 2), fake_vectors(2))
+
+    results = store.get_chunks(doc_id="doc-b")
+
+    assert [r.chunk_id for r in results] == ["doc-b:0", "doc-b:1"]
+
+
+def test_get_chunks_on_empty_store_returns_empty_list(store):
+    assert store.get_chunks() == []
+
+
+def test_get_chunks_carries_text_and_offsets_with_zero_score(store):
+    [chunk] = make_chunks("doc-a", 1)
+    store.replace_document("doc-a", "a.pdf", [chunk], fake_vectors(1))
+
+    [result] = store.get_chunks()
+
+    assert result.text == chunk.text
+    assert (result.start_char, result.end_char) == (chunk.start_char, chunk.end_char)
+    assert result.filename == "a.pdf"
+    assert result.score == 0.0
