@@ -15,9 +15,11 @@ CHUNK_SIZES = [250, 500, 750, 1000, 1500, 2000]
 OVERLAP_RATIOS = [0.0, 0.1, 0.2]
 WHITESPACE = re.compile(r"\s+")
 
+
 def normalize(text: str) -> str:
     """Make PDF-extracted text and CUAD's text comparable."""
     return WHITESPACE.sub(" ", unicodedata.normalize("NFKC", text)).strip().lower()
+
 
 def load_clauses() -> dict[str, list[str]]:
     """CUAD answer texts per contract title, normalized and de-duplicated."""
@@ -29,6 +31,7 @@ def load_clauses() -> dict[str, list[str]]:
         }
         clauses[entry["title"]] = sorted(a for a in answers if a)
     return clauses
+
 
 def main() -> None:
     clauses_by_title = load_clauses()
