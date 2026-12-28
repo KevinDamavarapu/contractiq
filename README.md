@@ -16,8 +16,8 @@ English, and get answers with citations to the exact source passages.
 | 2. Document ingestion (PDF, DOCX, TXT) | ✅ Done |
 | 3. Chunking and embeddings | ✅ Done |
 | 4. Retrieval: BM25, semantic, hybrid, reranking | ✅ Done |
-| 5. Grounded answer generation with citations | ⏳ Next |
-| 6. Evaluation (Precision@K, Recall@K, MRR, faithfulness) | Planned |
+| 5. Grounded answer generation with citations | ✅ Done |
+| 6. Evaluation (Precision@K, Recall@K, MRR, faithfulness) | ⏳ Next |
 | 7. Production: auth, prompt-injection safeguards, logging, Docker | Planned |
 | 8. Streamlit interface and deployment | Planned |
 
@@ -29,7 +29,7 @@ An 8-document sample is included in [data/sample](data/sample/).
 
 Python 3.11 · FastAPI · Pydantic · pytest · sentence-transformers (local
 `BAAI/bge-small-en-v1.5` embeddings, `cross-encoder/ms-marco-MiniLM-L-6-v2`
-reranker) · Chroma · rank-bm25. Planned: LangSmith, Streamlit, Docker.
+reranker) · Chroma · rank-bm25· Claude API. Planned: LangSmith, Streamlit, Docker.
 
 ## Getting started (Windows / PowerShell)
 
@@ -51,6 +51,34 @@ Then open <http://127.0.0.1:8000/health> or the interactive API docs at
 ```powershell
 pytest
 ```
+
+## Asking questions (M5)
+
+Set `LLM_API_KEY` in `.env` to a Claude API key, then ask about a sample contract
+(it is indexed on first use):
+
+```powershell
+python -m experiments.m5_ask "Which state's law governs this agreement?"
+```
+
+The API offers the same pipeline as `POST /ask` for contracts in its own index.
+
+**How an answer is built**
+1. Hybrid search + reranking picks 5 passages.
+2. Claude answers from those passages only, as separate statements. Each one
+   cites a passage number and an exact quote.
+3. Code looks for every quote in the passage it cites. Statements without a
+   verified quote are removed.
+4. If the passages don't contain the answer, or nothing survives the check, the
+   result is "insufficient evidence".
+
+**Design decisions**
+- Structured output instead of Claude's built-in citations: the API doesn't allow
+  both in one request, and an explicit `sufficient_evidence` field makes refusals
+  easy to measure.
+- The LLM sits behind a small `LLMClient` interface, so a local model can be
+  compared later.
+
 ## Retrieval results (M4)
 
 95 questions from 7 CUAD sample contracts. Each query is the plain-language
@@ -100,6 +128,13 @@ Reproduce with `python -m experiments.m4_retrieval_comparison`.
 - The BM25 index is an in-memory snapshot; it must be refreshed after indexing.
 - Chunk IDs depend on chunk settings: delete a document's chunks before
   re-indexing it with different settings.
+- A verified citation proves that the quote is in the cited passage, not that it
+  supports the claim. M6 will measure this (faithfulness).
+- Quotes must match apart from case and whitespace, so a real quote with altered
+  punctuation is rejected.
+- There is no upload endpoint yet: `/ask` only sees contracts indexed from Python.
+- Retrieved passages are sent to the Claude API, so don't index contracts you
+  aren't allowed to share with it.
 
 ## Project structure
 
@@ -113,7 +148,9 @@ app/
 ├── storage/           # Chroma vector store
 ├── indexing.py        # Load → chunk → embed → store one document
 ├── retrieval/         # Semantic, BM25, hybrid (RRF) and reranking retrievers
+├── generation/        # Prompt, Claude client, citation check, answer service
+├── text_spans.py      # Finds a quote in a text, ignoring case and whitespace
 └── evaluation/        # CUAD labelled queries and retrieval metrics
-experiments/           # M3 chunking and M4 retrieval experiments
+experiments/           # M3 chunking, M4 retrieval and M5 question scripts
 tests/                 # pytest suite
 ```
