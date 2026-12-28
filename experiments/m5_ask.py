@@ -1,11 +1,11 @@
-"""M5 experiment: ask one question about one sample contract and print the raw cited answer."""
+"""M5 experiment: ask one question about one sample contract and print the verified answer."""
 
 import sys
 from pathlib import Path
 
 from app.embeddings.embedder import Embedder
 from app.generation.llm import ClaudeClient
-from app.generation.prompt import SYSTEM_PROMPT, build_user_message
+from app.generation.service import AnswerService
 from app.indexing import index_document
 from app.ingestion.loaders import load_document
 from app.retrieval.bm25 import BM25Retriever
@@ -28,17 +28,17 @@ def main(question: str, path: Path = CONTRACT) -> None:
 
     hybrid = HybridRetriever([SemanticRetriever(embedder, store), BM25Retriever(store)])
     retriever = RerankingRetriever(hybrid, Reranker(settings), settings.rerank_candidates)
-    results = retriever.retrieve(question, k=5, doc_id=doc_id)
-    for number, result in enumerate(results, start=1):
-        preview = " ".join(result.text.split())[:90]
-        print(f"[{number}] p.{result.page_start}-{result.page_end}  {preview}")
+    service = AnswerService(retriever, ClaudeClient(settings))
+    answer = service.answer(question, doc_id=doc_id)
 
-    answer = ClaudeClient(settings).generate(SYSTEM_PROMPT, build_user_message(question, results))
     print(f"\nsufficient evidence: {answer.sufficient_evidence}")
     for statement in answer.statements:
         print(f"\n- {statement.text}")
         for citation in statement.citations:
-            print(f'    [{citation.passage}] "{citation.quote}"')
+            quote = " ".join(citation.quote.split())
+            print(f'    p.{citation.page_start}-{citation.page_end} "{quote}"')
+    for text in answer.rejected:
+        print(f"\nREJECTED (no verified quote): {text}")
 
 
 if __name__ == "__main__":
