@@ -3,8 +3,8 @@ import unicodedata
 
 from pydantic import BaseModel, ConfigDict
 
-from app.evaluation.spans import find_spans
 from app.ingestion.models import Chunk
+from app.text_spans import find_spans
 
 _DETAILS = re.compile(r"Details:\s*(.*)", re.DOTALL)
 _WHITESPACE = re.compile(r"\s+")

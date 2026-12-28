@@ -1,4 +1,4 @@
-from app.evaluation.spans import find_spans, normalize_with_offsets
+from app.text_spans import find_spans, normalize_with_offsets
 
 
 def test_normalize_collapses_whitespace_and_lowercases():
