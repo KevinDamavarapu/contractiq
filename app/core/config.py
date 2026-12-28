@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     llm_api_key: SecretStr | None = None
+    llm_model_name: str = "claude-opus-5-6"
+    llm_max_tokens: int = Field(default=16000, ge=1)
+    llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
     embedding_batch_size: int = Field(default=32, ge=1)
     embedding_device: Literal["cpu", "cuda", "mps"] = "cpu"
