@@ -22,6 +22,8 @@ class AnswerService:
             raise ValueError("question must not be blank")
         results = self._retriever.retrieve(question, k=self._top_k, doc_id=doc_id)
         if not results:
-            return VerifiedAnswer(sufficient_evidence=False, statements=[], rejected=[])
+            return VerifiedAnswer(
+                sufficient_evidence=False, statements=[], rejected=[], passages=[]
+            )
         generated = self._llm.generate(SYSTEM_PROMPT, build_user_message(question, results))
         return verify_answer(generated, results)

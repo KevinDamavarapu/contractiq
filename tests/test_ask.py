@@ -22,6 +22,7 @@ ANSWER = VerifiedAnswer(
     sufficient_evidence=True,
     statements=[VerifiedStatement(text="Fees are monthly.", citations=[CITATION])],
     rejected=["An unsupported claim."],
+    passages=[],
 )
 
 

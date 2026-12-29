@@ -32,13 +32,14 @@ class VerifiedStatement(BaseModel):
 
 
 class VerifiedAnswer(BaseModel):
-    """The answer after checking, plus the claims that were removed from it."""
+    """The answer after checking, the claims removed from it, and the passages the LLM saw."""
 
     model_config = ConfigDict(frozen=True)
 
     sufficient_evidence: bool
     statements: list[VerifiedStatement]
     rejected: list[str]
+    passages: list[SearchResult]
 
 
 def verify_citation(citation: Citation, results: list[SearchResult]) -> VerifiedCitation | None:
@@ -74,5 +75,8 @@ def verify_answer(answer: GeneratedAnswer, results: list[SearchResult]) -> Verif
         else:
             rejected.append(statement.text)
     return VerifiedAnswer(
-        sufficient_evidence=bool(statements), statements=statements, rejected=rejected
+        sufficient_evidence=bool(statements),
+        statements=statements,
+        rejected=rejected,
+        passages=results,
     )

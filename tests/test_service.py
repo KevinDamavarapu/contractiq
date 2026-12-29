@@ -46,12 +46,14 @@ def test_answer_runs_retrieval_generation_and_verification():
     assert system == SYSTEM_PROMPT
     assert PASSAGE.text in user and "When are fees due?" in user
     assert answer.statements[0].citations[0].chunk_id == "doc:0"
+    assert answer.passages == [PASSAGE]
 
 
 def test_invented_quote_does_not_reach_the_answer():
     answer = AnswerService(FakeRetriever([PASSAGE]), FakeLLM("due yearly")).answer("When?")
     assert answer.sufficient_evidence is False
     assert answer.rejected == ["Fees are monthly."]
+    assert answer.passages == [PASSAGE]
 
 
 def test_no_passages_means_insufficient_evidence_without_calling_the_llm():
