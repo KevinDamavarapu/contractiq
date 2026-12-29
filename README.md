@@ -17,7 +17,7 @@ English, and get answers with citations to the exact source passages.
 | 3. Chunking and embeddings | ✅ Done |
 | 4. Retrieval: BM25, semantic, hybrid, reranking | ✅ Done |
 | 5. Grounded answer generation with citations | ✅ Done |
-| 6. Evaluation (Precision@K, Recall@K, MRR, faithfulness) | ⏳ Next |
+| 6. Evaluation (Precision@K, Recall@K, MRR, faithfulness) | ✅ Done |
 | 7. Production: auth, prompt-injection safeguards, logging, Docker | Planned |
 | 8. Streamlit interface and deployment | Planned |
 
@@ -110,15 +110,57 @@ Reproduce with `python -m experiments.m4_retrieval_comparison`.
   alone over semantic is not distinguishable from zero.
 - 12 of 107 answered questions are left out because their answers are not
   found in the PDF-extracted text.
-- Relevance by chunk overlap is a proxy; M6 adds more contracts and hand labels.
+- Relevance by chunk overlap is a proxy for finding the full answer.
 
 **Design decisions**
 - Chunk size 1000 / overlap 100 was chosen on a proxy metric (share of CUAD
-  clauses kept intact in one chunk); 500 / 50 is the alternative to re-test.
+  clauses kept intact in one chunk); 500 / 50 was re-tested and
+  scored lower (Hit@5 0.695 vs 0.779, though 5 smaller chunks also hold less text).
 - bge-small over all-MiniLM-L6-v2: 512-token limit, so 1000-character chunks
   are not truncated. Its query prefix was only spot-checked.
 - BM25 uses Lucene's always-positive IDF; rank-bm25's `BM25Okapi` gives 0 to a
   word found in exactly half the chunks.
+
+## Answer evaluation (M6)
+
+280 CUAD questions on 7 contracts: 106 the lawyers answered and 174 they left
+unlabelled. Answers by Claude Opus 5.6 from 5 passages (hybrid + rerank).
+
+| Labelled questions (106) | |
+|---|---|
+| Fully correct | 79 (75%) |
+| Partly correct | 9 (8%) |
+| Wrong or missing the labelled answer | 4 (4%) |
+| Refused | 14 (13%) |
+
+| Unlabelled questions (174) | |
+|---|---|
+| Refused | 133 (76%) |
+| Answered: clause exists but has no CUAD label | 16 (9%) |
+| Answered: a "no" backed by the contract | 15 (9%) |
+| Answered: overreach (evidence doesn't fit the question) | 7 (4%) |
+| Answered: unsure | 3 (2%) |
+
+Faithfulness: 449 of 453 statements (99%) are supported by the passages.
+
+**Takeaways**
+- Retrieval is the main weakness: a labelled passage was missing in 10 of the 14
+  refusals and 11 of the 13 partial or wrong answers.
+- Going from 5 to 10 passages would raise the questions with every labelled chunk
+  retrieved from 62 to 74 of 94. Its effect on the answers is not tested yet.
+- Faithful is not the same as relevant: the judge flagged only 1 of the 7
+  overreach answers, because their statements are true but off the question.
+
+**How it was graded**
+- Correctness and faithfulness: Claude Sonnet 5.6 as judge. All 13 low grades and
+  a random 12 of the 79 "full" grades were then reviewed by Claude; the judge was
+  sometimes too lenient and sometimes too strict.
+- Unlabelled answers: verdicts by Claude, listed in
+  [data/eval](data/eval/m6_unlabelled_answers.csv). No human or lawyer has checked
+  them, and Claude graded Claude, so treat these numbers as estimates.
+- One run on 7 contracts. API cost: $4.85 for answers, $1.26 for the judge.
+
+Reproduce with `python -m experiments.m6_run`, then `m6_refusals` and `m6_judge`.
 
 ## Limitations
 
@@ -129,7 +171,8 @@ Reproduce with `python -m experiments.m4_retrieval_comparison`.
 - Chunk IDs depend on chunk settings: delete a document's chunks before
   re-indexing it with different settings.
 - A verified citation proves that the quote is in the cited passage, not that it
-  supports the claim. M6 will measure this (faithfulness).
+  answers the question (see the overreach results in M6).
+- Removing an unverified statement can leave a later one that depends on it.
 - Quotes must match apart from case and whitespace, so a real quote with altered
   punctuation is rejected.
 - There is no upload endpoint yet: `/ask` only sees contracts indexed from Python.
@@ -151,6 +194,6 @@ app/
 ├── generation/        # Prompt, Claude client, citation check, answer service
 ├── text_spans.py      # Finds a quote in a text, ignoring case and whitespace
 └── evaluation/        # CUAD labelled queries and retrieval metrics
-experiments/           # M3 chunking, M4 retrieval and M5 question scripts
+experiments/           # Scripts behind the M3-M6 results
 tests/                 # pytest suite
 ```
