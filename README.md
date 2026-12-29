@@ -29,7 +29,7 @@ An 8-document sample is included in [data/sample](data/sample/).
 
 Python 3.11 · FastAPI · Pydantic · pytest · sentence-transformers (local
 `BAAI/bge-small-en-v1.5` embeddings, `cross-encoder/ms-marco-MiniLM-L-6-v2`
-reranker) · Chroma · rank-bm25· Claude API. Planned: LangSmith, Streamlit, Docker.
+reranker) · Chroma · rank-bm25 · Claude API. Planned: LangSmith, Streamlit, Docker.
 
 ## Getting started (Windows / PowerShell)
 
