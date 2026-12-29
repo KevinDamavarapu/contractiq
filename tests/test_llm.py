@@ -5,7 +5,7 @@ import httpx2
 import pytest
 
 from app.core.config import Settings
-from app.generation.llm import ClaudeClient, GenerationError
+from app.generation.llm import ClaudeClient, GenerationError, TokenUsage
 
 VALID_JSON = '{"sufficient_evidence": false, "statements": []}'
 
@@ -19,6 +19,7 @@ class FakeAnthropic:
         self._error = error
         self._response = SimpleNamespace(
             stop_reason=stop_reason,
+            usage=SimpleNamespace(input_tokens=100, output_tokens=20),
             content=[
                 SimpleNamespace(type="thinking", thinking=""),
                 SimpleNamespace(type="text", text=text),
@@ -74,3 +75,17 @@ def test_api_failure_raises_generation_error():
 def test_missing_api_key_raises_generation_error():
     with pytest.raises(GenerationError, match="LLM_API_KEY"):
         ClaudeClient(Settings(llm_api_key=None))
+
+
+def test_usage_adds_up_over_calls():
+    client = ClaudeClient(Settings(), FakeAnthropic())
+    client.generate("rules", "question")
+    client.generate("rules", "question")
+    assert client.usage == TokenUsage(calls=2, input_tokens=200, output_tokens=40)
+
+
+def test_unfinished_response_still_counts_as_usage():
+    client = ClaudeClient(Settings(), FakeAnthropic(stop_reason="max_tokens"))
+    with pytest.raises(GenerationError):
+        client.generate("rules", "question")
+    assert client.usage == TokenUsage(calls=1, input_tokens=100, output_tokens=20)

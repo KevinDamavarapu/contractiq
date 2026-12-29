@@ -1,5 +1,6 @@
 """Send a prompt to an LLM and get back a GeneratedAnswer."""
 
+from dataclasses import dataclass
 from typing import Protocol
 
 import anthropic
@@ -11,6 +12,15 @@ from app.generation.models import GeneratedAnswer
 
 class GenerationError(Exception):
     """The LLM did not return a usable answer."""
+
+
+@dataclass
+class TokenUsage:
+    """Running total of the tokens the API has billed."""
+
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
 
 
 class LLMClient(Protocol):
@@ -27,6 +37,7 @@ class ClaudeClient:
             if settings.llm_api_key is None:
                 raise GenerationError("LLM_API_KEY is not set")
             client = anthropic.Anthropic(api_key=settings.llm_api_key.get_secret_value())
+        self.usage = TokenUsage()
         self._client = client
         self._model = settings.llm_model_name
         self._max_tokens = settings.llm_max_tokens
@@ -50,6 +61,11 @@ class ClaudeClient:
             )
         except anthropic.APIError as exc:
             raise GenerationError(f"Claude API request failed: {exc}") from exc
+
+        # Count before the checks below: an unusable answer is billed too.
+        self.usage.calls += 1
+        self.usage.input_tokens += response.usage.input_tokens
+        self.usage.output_tokens += response.usage.output_tokens
 
         if response.stop_reason != "end_turn":
             raise GenerationError(f"Claude stopped early: {response.stop_reason}")
