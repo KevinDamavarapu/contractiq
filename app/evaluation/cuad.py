@@ -9,6 +9,9 @@ from app.text_spans import find_spans
 _DETAILS = re.compile(r"Details:\s*(.*)", re.DOTALL)
 _WHITESPACE = re.compile(r"\s+")
 
+# Its Details text describes "exceptions to ... above", which means nothing on its own.
+_SKIPPED_CATEGORIES = frozenset({"Competitive Restriction Exception"})
+
 
 class EvalQuery(BaseModel):
     """One labelled question: the chunks of doc_id that hold its answer are known."""
@@ -19,6 +22,22 @@ class EvalQuery(BaseModel):
     category: str
     query: str
     relevant_chunk_ids: frozenset[str]
+
+
+class AnswerCase(BaseModel):
+    """One question for the whole pipeline, with the passages the lawyers marked as its answer."""
+
+    model_config = ConfigDict(frozen=True)
+
+    doc_id: str
+    category: str
+    question: str
+    expected: tuple[str, ...]
+
+    @property
+    def answerable(self) -> bool:
+        """False if the lawyers found nothing in the contract, so the system should refuse."""
+        return bool(self.expected)
 
 
 def query_from_question(question: str) -> str:
@@ -64,3 +83,21 @@ def build_queries(entry: dict, doc_id: str, full_text: str, chunks: list[Chunk])
             )
         )
     return queries
+
+
+def build_answer_cases(entry: dict, doc_id: str) -> list[AnswerCase]:
+    """Every usable question for one CUAD contract, including those it does not answer."""
+    cases = []
+    for qa in entry["paragraphs"][0]["qas"]:
+        category = qa["id"].rsplit("__", 1)[-1]
+        if category in _SKIPPED_CATEGORIES:
+            continue
+        cases.append(
+            AnswerCase(
+                doc_id=doc_id,
+                category=category,
+                question=query_from_question(qa["question"]),
+                expected=tuple(answer["text"] for answer in qa["answers"]),
+            )
+        )
+    return cases

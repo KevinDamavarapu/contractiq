@@ -1,6 +1,6 @@
 import pytest
 
-from app.evaluation.cuad import build_queries, query_from_question
+from app.evaluation.cuad import build_answer_cases, build_queries, query_from_question
 from app.ingestion.models import Chunk
 
 QUESTION = (
@@ -84,3 +84,31 @@ def test_repeated_answer_text_uses_the_occurrence_cuad_marked(answer_start, expe
 
 def test_questions_without_located_answers_are_left_out():
     assert queries_for(FULL_TEXT, qa("Unanswered"), qa("Not In Text", "indemnification")) == []
+
+
+def cases_for(*qas: dict):
+    entry = {"title": "contract", "paragraphs": [{"context": FULL_TEXT, "qas": list(qas)}]}
+    return build_answer_cases(entry, "doc-a")
+
+
+def test_answered_question_becomes_an_answerable_case():
+    [case] = cases_for(qa("Mixed", "Payment is due", "Notice: 30 day"))
+
+    assert case.answerable
+    assert case.expected == ("Payment is due", "Notice: 30 day")
+    assert case.doc_id == "doc-a"
+    assert case.category == "Mixed"
+    assert case.question == "Which state/country's law governs the interpretation of the contract?"
+
+
+def test_question_without_answers_is_kept_as_unanswerable():
+    [case] = cases_for(qa("Insurance"))
+
+    assert not case.answerable
+    assert case.expected == ()
+
+
+def test_category_that_is_not_a_standalone_question_is_skipped():
+    cases = cases_for(qa("Competitive Restriction Exception", "Payment is due"), qa("Insurance"))
+
+    assert [case.category for case in cases] == ["Insurance"]
