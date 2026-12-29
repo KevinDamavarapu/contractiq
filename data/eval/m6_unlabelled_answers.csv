@@ -1,0 +1,302 @@
+﻿contract,category,question,answer,quotes,verdict,note,reviewer
+AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF,Affiliate License-Licensee,Does the contract contain a license grant to a licensee (incl. sublicensor) and the affiliates of such licensee/sublicensor?,"1. The trademark license from Aura is granted to Zanotti, and the grant wording does not mention Zanotti's affiliates.
+2. The reciprocal trademark license from Zanotti is granted to Aura, and the grant wording does not mention Aura's affiliates.
+3. Trademark rights beyond the licenses expressly provided are reserved by the respective parties, so the passages show no trademark license extending to a licensee's affiliates.
+4. In the passages provided, affiliates are mentioned only in connection with Aura's indemnity of Zanotti, not in a license grant.","1. (p. 7) Aura grants to Zanotti a limited, non-exclusive license to use Aura’s Trademarks to identify and promote the sale of the AETRU System within the Field of Use in the Territory
+2. (p. 7) Zanotti grants to Aura a limited, non-exclusive license to use Zanotti’s Trademarks to identify and promote the Products used in conjunction with the AETRU System
+3. (p. 8) (except for the licenses granted hereunder for the right to use and utilize the Parties’ Trademarks as expressly provided herein) are reserved by the respective Parties
+4. (p. 13) Aura agrees to indemnify, defend and hold Zanotti, including its employees, agents and affiliates, harmless",supported_no,,Claude
+AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF,Irrevocable Or Perpetual License,Does the contract contain a license grant that is irrevocable or perpetual?,"1. No perpetual license appears in the passages: the trademark license from Aura to Zanotti is limited and lasts only during the Term of the Agreement.
+2. Zanotti's reciprocal trademark license to Aura is also described as limited and non-exclusive, not as irrevocable or perpetual.
+3. The rights granted under the Agreement do not survive its end; they revert to the original party.
+4. Neither party acquires lasting rights in the other's trademarks by using them.","1. (p. 7) During the Term of this Agreement and subject to its provisions, Aura grants to Zanotti a limited, non-exclusive license
+2. (p. 7) non-exclusive license to use Zanotti’s Trademarks to identify and promote the Products used in conjunction with the AETRU System
+3. (p. 10) All rights granted to either party hereunder shall forthwith and without further act or instrument, be assigned and revert to the original
+4. (p. 8) acquire any rights in the other Party’s trademarks by virtue of its use thereof",supported_no,,Claude
+AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF,Non-Transferable License,Does the contract limit the ability of a party to transfer the license being granted to a third party?,"1. Yes. Unless the agreement expressly provides otherwise, neither party may assign or transfer any of its rights or obligations under the agreement without the other party's prior written approval.
+2. An assignment or transfer made without that approval is void.
+3. The restriction is subject to any exceptions expressly provided for in the agreement.","1. (p. 11) neither party may assign or otherwise transfer any of its rights or obligations under this Agreement without the other party’s prior written approval
+2. (p. 11) any such assignment or transfer shall be void
+3. (p. 11) Except as expressly provided for herein",missing_label,"General assignment clause; it covers all rights, so licences too.",Claude
+AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF,Third Party Beneficiary,Is there a non-contracting party who is a beneficiary to some or all of the clauses in the contract and therefore can enforce its rights against a contracting party?,1. No. The agreement states that it does not create any rights enforceable by a person who is not a party to it.,"1. (p. 11) This Agreement does not create, and shall not be construed as creating, any rights enforceable by any person not a party to this Agreement.",supported_no,,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Affiliate License-Licensee,Does the contract contain a license grant to a licensee (incl. sublicensor) and the affiliates of such licensee/sublicensor?,"1. The contract grants Customer a license to Type II Materials that covers use and distribution within Customer's Enterprise. This is the closest language to an affiliate license, but the grant names only Customer as licensee and does not mention affiliates.
+2. The passages do not define ""Enterprise"", but the data protection clause refers to entities within IBM's Enterprise, which suggests the term can cover related entities and that Customer's license may extend to its affiliates.
+3. Customer also grants IBM a license to Type I Materials, again without naming IBM's affiliates as licensees.
+4. IBM may authorize others to exercise the same rights in Type I Materials, wording broad enough to let IBM extend them to its affiliates.
+5. The contract limits each party's license grants to those expressly specified, so any affiliate rights must come from the express grants.","1. (p. 4) IBM grants Customer an irrevocable, nonexclusive, worldwide, paid-up license to use, execute, reproduce, display, perform, and distribute, within Customer's Enterprise only, copies of Type II Materials.
+2. (p. 8) You agree to allow International Business Machines Corporation and entities within its Enterprise to store and use your contact information
+3. (p. 4) Customer grants to IBM: 1. an irrevocable, nonexclusive, worldwide, paid-up license to use, execute, reproduce, display, perform, distribute (internally and externally) copies of, and prepare derivative works based on Type I Materials
+4. (p. 4) the right to authorize others to do any of the same.
+5. (p. 8) Each of us grants only the licenses expressly specified herein.",overreach,Statement 2 infers Customer's affiliates are covered from a clause about IBM's Enterprise; it also missed the contract's own definition of Enterprise on p. 1.,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Change Of Control,"Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?","1. As a general rule, Customer needs IBM's prior written consent, not to be unreasonably withheld, to assign the Agreement or any of its rights under it.
+2. As an exception, the consent requirement does not apply when Customer assigns the Agreement to a successor organization by merger, consolidation or acquisition.
+3. An attempted assignment that violates the assignment clause is void.","1. (p. 8) Customer will not assign this Agreement or any of its rights hereunder without the prior written consent of IBM, such consent not to be unreasonably withheld.
+2. (p. 8) Notwithstanding the foregoing, Customer may assign this Agreement to a successor organization by merger, consolidation or acquisition.
+3. (p. 8) Any attempted assignment in violation of the foregoing will be void.",supported_no,"Consent is needed to assign, but merger or acquisition is expressly excepted.",Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Exclusivity,"Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all “requirements” from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating or working with other parties), whether during the contract or after the contract ends (or both).","1. The agreement prohibits Customer from reselling IBM's Services, in whole or in part, which fits the part of the question's definition covering a prohibition on selling services to third parties.","1. (p. 8) Customer shall not resell the Services, in whole or in part.",overreach,Statement 1: a ban on reselling the service is not an exclusive dealing commitment.,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Ip Ownership Assignment,"Does intellectual property created by one party become the property of the counterparty, either per the terms of the contract or upon the occurrence of certain events?","1. Yes, for Type I Materials: the Customer owns all right, title, and interest, including copyright, in these Materials created during the Service performance period.
+2. The Customer's ownership of Type I Materials is subject to a broad, irrevocable license granted back to IBM.
+3. IBM may also authorize others to exercise the same rights in Type I Materials.
+4. Type II Materials do not become the Customer's property; IBM or third parties hold all right, title, and interest in them, including copyright.
+5. Materials whose type is not specified are treated as Type II Materials by default, so Customer ownership depends on the Materials being specified as Type I.","1. (p. 4) Type I Materials are those, created during the Service performance period, in which Customer will have all right, title, and interest (including ownership of copyright).
+2. (p. 4) an irrevocable, nonexclusive, worldwide, paid-up license to use, execute, reproduce, display, perform, distribute (internally and externally) copies of, and prepare derivative works based on Type I Materials
+3. (p. 4) the right to authorize others to do any of the same.
+4. (p. 4) in which IBM or third parties have all right, title, and interest (including ownership of copyright).
+5. (p. 4) If not specified, Materials will be considered Type II Materials.",missing_label,,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Non-Compete,Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?,"1. The passages do not show a restriction on dealing with others; instead, each party is expressly free to enter into similar agreements with others.",1. (p. 8) Each party is free to enter into similar agreements with others.,supported_no,,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Non-Transferable License,Does the contract limit the ability of a party to transfer the license being granted to a third party?,"1. Yes. Customer may not assign the Agreement or any of its rights under it, which would include any license rights granted to it, without IBM's prior written consent.
+2. IBM may not unreasonably withhold that consent.
+3. As an exception, Customer may assign the Agreement to a successor organization by merger, consolidation or acquisition.
+4. An attempted assignment that violates these restrictions is void.
+5. The licenses are also limited to those expressly specified in the Agreement, with no other licenses or rights granted.","1. (p. 8) Customer will not assign this Agreement or any of its rights hereunder without the prior written consent of IBM
+2. (p. 8) such consent not to be unreasonably withheld
+3. (p. 8) Customer may assign this Agreement to a successor organization by merger, consolidation or acquisition
+4. (p. 8) Any attempted assignment in violation of the foregoing will be void.
+5. (p. 8) Each of us grants only the licenses expressly specified herein. No other licenses or rights (including licenses or rights under patents) are granted.",missing_label,"General assignment clause; it covers all rights, so licences too.",Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Post-Termination Services,"Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?","1. Yes. Terms that by their nature extend beyond termination or expiration remain in effect until fulfilled, including Sections 3.5, 4, 5, 6, 7, 8, 9, 10, 11.2, 11.3, 11.6, 12.2, 12.3, and 14.
+2. The surviving terms apply to both parties' respective successors and assignees.
+3. On termination, all Customer payment obligations accrued through the termination date become due and payable.
+4. If only selected Service Option Attachments are terminated, Customer must still pay charges under the other Service Option Attachments.
+5. If Customer terminates for convenience, it must pay any applicable early termination charges.
+6. If Customer exercises its termination rights under Section 3.4, IBM must keep performing its duties after the notice date, but only until the final termination date.","1. (p. 7) Any of these terms and conditions which by their nature extend beyond the Agreement termination or expiration remain in effect until fulfilled
+2. (p. 7) apply to both Customer's and IBM's respective successors and assignees
+3. (p. 2) all Customer payment obligations accrued hereunder through the date of termination will become due and payable
+4. (p. 2) The termination of selected Service Option Attachments will not affect Customer's obligation to pay charges under other Service Option Attachments.
+5. (p. 2) paying the applicable early termination charges, if any, specified in Attachment A and applicable Service Option Attachments
+6. (p. 2) IBM shall continue to fulfill all of its duties and obligations following the notice date and until the final termination date",missing_label,,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Price Restrictions,"Is there a restriction on the ability of a party to raise or reduce prices of technology, goods, or services provided?","1. IBM may change the prices of Service Option Attachments only after twelve months following the applicable Service Option Attachment Start Date.
+2. IBM must give the Customer at least ninety days' prior written notice of such a price change.
+3. Price changes cannot be applied retroactively.","1. (p. 7) IBM may change the prices of Service Option Attachments after twelve (12) months following the applicable Service Option Attachment Start Date
+2. (p. 7) upon at least ninety (90) days prior written notice to Customer
+3. (p. 7) Any such changes will not apply retroactively.",missing_label,Limits when and how IBM may change prices.,Claude
+BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement.PDF,Unlimited/All-You-Can-Eat-License,"Is there a clause granting one party an “enterprise,” “all you can eat” or unlimited usage license?","1. Yes. IBM grants Customer an enterprise-type license to Type II Materials: it is irrevocable, nonexclusive, worldwide and paid-up, and covers use, reproduction and distribution of copies within Customer's Enterprise only.
+2. ""Enterprise"" covers a legal entity and the subsidiaries it owns by more than 50 percent.
+3. The term ""Enterprise"" is limited to the portion physically located in the United States.
+4. Customer also grants IBM a broad irrevocable, worldwide, paid-up license to Type I Materials, including internal and external distribution and the preparation of derivative works.
+5. IBM may also authorize others to exercise the same rights in Type I Materials.
+6. These licenses are not open-ended, because each party grants only the licenses expressly specified in the agreement.","1. (p. 4) IBM grants Customer an irrevocable, nonexclusive, worldwide,
+1. (p. 4) paid-up license to use, execute, reproduce, display, perform, and
+1. (p. 4) distribute, within Customer's Enterprise only, copies of Type II
+2. (p. 1) ""Enterprise"" means any legal entity and the subsidiaries it owns by more
+3. (p. 1) Enterprise physically located within the United States of America.
+4. (p. 4) an irrevocable, nonexclusive, worldwide, paid-up license to use,
+4. (p. 4) externally) copies of, and prepare derivative works based on Type I
+5. (p. 4) the right to authorize others to do any of the same.
+6. (p. 8) Each of us grants only the licenses expressly specified herein.",unsure,"An enterprise-wide, paid-up licence, but only to delivered Materials; unclear if that counts as an enterprise licence.",Claude
+"NETGEAR,INC_04_21_2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT.pdf",Effective Date,The date when the contract is effective,"1. The first Amendment between NETGEAR and Ingram Micro is effective October 1, 1996.
+2. The original Distributor Agreement that the first Amendment modifies has an Effective Date of March 1, 1996.
+3. Amendment #2 to the Distribution Agreement was entered into on July 15, 1998; the passages do not state a separate effective date for it.
+4. Amendment #2 describes the Distribution Agreement it amends as dated October 1, 1996.","1. (p. 1) This Amendment is entered into effective October 1,1996 (""Amendment Date"")
+2. (p. 1) (""Agreement"") with an Effective Date of March 1,1996
+3. (p. 1) THIS AMENDMENT (the ""Amendment"") is entered into this 15th day of July 1998,
+4. (p. 1) dated October 1,1996.",supported_no,Says that Amendment #2 has no separate effective date; the other dates belong to the documents it amends.,Claude
+"NETGEAR,INC_04_21_2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT.pdf",Exclusivity,"Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all “requirements” from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating or working with other parties), whether during the contract or after the contract ends (or both).","1. Yes, a limited one: for the initial one-year period starting on the Amendment Date (October 1, 1996), Ingram Micro was to be the only distributor appointed by NETGEAR in a specified (redacted) territory.
+2. This exclusivity was conditional on the Distributor conducting mutually agreed marketing activities.
+3. The exclusivity covered only the appointment of distributors, because NETGEAR reserved the right to sell or license Products to customers other than distributors, such as certain resellers.
+4. For any extension or renewal term after a specified (redacted) period, the Distributor's appointment becomes non-exclusive and NETGEAR may appoint other distributors at its sole discretion.","1. (p. 1) During the initial one year period beginning on the Amendment Date, Distributor shall be the only distributor appointed by NETGEAR in [*]
+1. (p. 1) This Amendment is entered into effective October 1,1996 (""Amendment Date"")
+2. (p. 1) subject to Distributor conducting mutually agreed to marketing activities as described in the Marketing Plan
+3. (p. 1) NETGEAR reserves the right to sell or license Products in [*] to customers other than distributors
+4. (p. 1) for any extension or renewal term, Distributor's appointment as Distributor shall be non-exclusive and NETGEAR may appoint other distributors in [*] at its sole discretion",missing_label,"The clause is in the first amendment, reproduced in the same file.",Claude
+"NETGEAR,INC_04_21_2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT.pdf",Non-Compete,Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?,"1. Yes. During the initial one-year period from the Amendment Date, NETGEAR is restricted from appointing any distributor other than Ingram Micro in a specified (redacted) territory.
+2. This exclusivity is conditional on the Distributor conducting mutually agreed marketing activities.
+3. The restriction covers only the appointment of distributors, meaning companies that acquire products directly from NETGEAR for resale or license to dealers or other second tier resellers.
+4. NETGEAR keeps the right to sell or license products to customers other than distributors, such as certain resellers with centralized purchasing.
+5. For any extension or renewal term after a specified (redacted) period, the Distributor's appointment becomes non-exclusive and NETGEAR may appoint other distributors at its sole discretion.
+6. The Agreement also defines a Territory, which the amendment effective October 1, 1996 set as the United States and a redacted area.
+7. The July 1998 amendment again amended the Territory to be the United States and a redacted area.","1. (p. 1) Distributor shall be the only distributor appointed by NETGEAR in [*]
+1. (p. 1) During the initial one year period beginning on the Amendment Date
+2. (p. 1) subject to Distributor conducting mutually agreed to marketing activities as described in the Marketing Plan
+3. (p. 1) distributor shall mean a company acquiring products directly from NETGEAR for resale or license to dealers or other second tier resellers
+4. (p. 1) NETGEAR reserves the right to sell or license Products in [*] to customers other than distributors
+5. (p. 1) for any extension or renewal term, Distributor's appointment as Distributor shall be non-exclusive and NETGEAR may appoint other distributors in [*] at its sole discretion
+6. (p. 1) the Territory listed in Section 2 of the Agreement is amended to be the United States and [*]
+7. (p. 1) Section 2, TERRITORY, is amended to be United States, [*].",overreach,"Statement 1: a promise not to appoint other distributors is exclusivity, not a non-compete.",Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Irrevocable Or Perpetual License,Does the contract contain a license grant that is irrevocable or perpetual?,"1. The contract provides for software license rights that can continue indefinitely in effect, because the SOFTWARE LICENSES section survives expiration or termination of the Agreement; the passages shown do not use the words ""perpetual"" or ""irrevocable"" for it.
+2. That survival is conditional, not absolute: it depends on the Distributor and end-users continuing to comply with the applicable software license terms.
+3. The license terms that apply to end-users are in a separate shrink-wrap License Agreement shipped with the Software, whose duration and revocation terms are not shown in the passages.","1. (p. 6) The section entitled SOFTWARE LICENSES also survives any expiration
+2. (p. 6) or termination provided Distributor and end-users continues to comply with the
+2. (p. 6) provisions of the applicable software license terms.
+3. (p. 3) are subject are included as a ""shrink-wrap"" license agreement with the Software",unsure,Licence section survives termination on conditions; unclear if that makes it perpetual.,Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Liquidated Damages,Does the contract contain a clause that would award either party liquidated damages for breach or a fee upon the termination of a contract (termination fee)?,"1. The passages do not show a termination fee; instead, they say that, unless expressly agreed in writing, neither party owes the other any dollar amounts, costs or damages because the Agreement expires or is terminated early.
+2. The Agreement also disclaims liability for damages in any form resulting from expiration or early termination, except as it specifically states otherwise.
+3. Either party may cancel without cause on 90 days' written notice, and the clause mentions no fee for doing so.
+4. For an uncured material breach, the termination clause provides a right to terminate immediately and does not set a liquidated damages amount.
+5. If NETGEAR terminates for Distributor's breach, the stated consequence is that NETGEAR may cancel unfulfilled orders, not that it receives a fixed payment.","1. (p. 6) Except as expressly agreed in writing between the parties, no party is liable to the other for any dollar amounts, costs or damages by reason of the expiration or earlier termination of the Agreement.
+2. (p. 6) neither party will be liable to the other for damages in any form by reason of the expiration or earlier termination of the Agreement.
+3. (p. 6) This Agreement may be canceled at any time without cause, by either party upon ninety (90) days written notice to the other party.
+4. (p. 6) the other party fails to cure a material breach of the Agreement within thirty (30) days after receipt of written notice of such breach from the party not in default.
+5. (p. 6) Upon termination of the Agreement by NETGEAR for Distributor's breach, NETGEAR may cancel all of Distributor's unfulfilled orders without further obligation.",supported_no,,Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Non-Compete,Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?,"1. NETGEAR is restricted in how it operates in the Territory: it agreed not to appoint additional distributors of NETGEAR Products there during a specified (redacted) period of the Agreement.
+2. That territorial restriction is conditional: if Distributor fails to perform the Marketing Plan activities, NETGEAR may appoint additional distributors in the Territory.
+3. Distributor may not use the Software or its documentation for any competitive analysis, nor authorize its resale customers or end-users to do so; this limits use of the Software and is not worded as a ban on competing with NETGEAR.
+4. Distributor may not export Products or information to countries requiring an export license or other governmental approval without first obtaining it.","1. (p. 5) agreement not to appoint additional distributors of NETGEAR Products in the
+2. (p. 5) In the event Distributor fails to perform the activities
+2. (p. 5) NETGEAR may appoint additional
+3. (p. 3) Distributor may not, nor authorize its resale customers or
+3. (p. 3) the end-user to translate, decompile, disassemble, use for any competitive
+4. (p. 7) which an export license or other governmental approval is required at the time
+4. (p. 7) of export without first obtaining such license or approval.",overreach,"Statement 1 is exclusivity, not a non-compete; statement 4 is export control.",Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Notice Period To Terminate Renewal,What is the notice period required to terminate renewal?,"1. The agreement renews automatically for successive one-year periods unless it is terminated under the agreement's termination provisions.
+2. Either party may terminate the agreement, and so stop it from renewing, at any time without cause by giving the other party ninety (90) days written notice.","1. (p. 6) will automatically renew for successive one (1) year periods unless terminated as provided below
+2. (p. 6) This Agreement may be canceled at any time without cause, by either party upon ninety (90) days written notice to the other party.
+2. (p. 6) This Agreement may be terminated at any time without cause by either party upon ninety (90) days written notice to the other party.",missing_label,"The 90-day notice is for any termination, but the renewal clause refers to it.",Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Post-Termination Services,"Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?","1. Yes. Obligations that accrued before expiration or termination continue unchanged afterward.
+2. Sections addressing taxes, duty, fee, payment, security interest, proprietary rights and information, warranties, foreign reshipment, remedies, limitations, termination and governing law survive expiration or termination.
+3. The Software Licenses section also survives, provided the Distributor and end-users continue to comply with the applicable software license terms.
+4. Except as expressly agreed in writing, neither party is liable to the other for amounts, costs or damages by reason of the expiration or earlier termination itself.
+5. If NETGEAR terminates for the Distributor's breach, NETGEAR may cancel the Distributor's unfulfilled orders without further obligation.","1. (p. 6) Any expiration or earlier termination of the Agreement does not modify or alter any of the obligations of the parties which accrued prior to such expiration or termination.
+2. (p. 6) The sections of the Agreement which address taxes; duty; fee; payment; security interest; proprietary rights and information; warranties; foreign reshipment; remedies; limitations; termination and governing law survive any expiration or termination of the Agreement.
+3. (p. 6) The section entitled SOFTWARE LICENSES also survives any expiration or termination provided Distributor and end-users continues to comply with the provisions of the applicable software license terms.
+4. (p. 6) Except as expressly agreed in writing between the parties, no party is liable to the other for any dollar amounts, costs or damages by reason of the expiration or earlier termination of the Agreement.
+5. (p. 6) Upon termination of the Agreement by NETGEAR for Distributor's breach, NETGEAR may cancel all of Distributor's unfulfilled orders without further obligation.",missing_label,,Claude
+"NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT.pdf",Price Restrictions,"Is there a restriction on the ability of a party to raise or reduce prices of technology, goods, or services provided?","1. NETGEAR may change its Price List, including list prices, at any time, so the passages show no outright ban or cap on price changes.
+2. Price increases are restricted by a notice requirement: NETGEAR must give Distributor written notice thirty days before the increase takes effect.
+3. Price decreases apply to the corresponding Products shipped by NETGEAR on or after the effective date of the decrease.
+4. If NETGEAR lowers a list price, Distributor may apply for a credit on certain units, which attaches a potential financial consequence to price reductions.
+5. The credit can also cover units in transit between NETGEAR and Distributor on the effective date of the decrease.","1. (p. 2) NETGEAR may modify the Price List at any time, including changes to the Products or their corresponding list prices
+2. (p. 2) NETGEAR will provide Distributor with written notice thirty days in advance of the effective date of any price increase or Product deletion
+3. (p. 2) on or after the effective date of the list price decrease
+4. (p. 2) In the event of a list price decrease on any of the Products, Distributor may apply for a credit on those units of Product
+5. (p. 2) which were in transit between NETGEAR and Distributor on the effective date of the list price decrease",missing_label,30 days' notice before a price increase; the answer says there is no cap.,Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Audit Rights,"Does a party have the right to audit the books, records, or physical locations of the counterparty to ensure compliance with the contract?","1. Yes. Tickets has the right to audit MP3.com's records regarding its measurement of Impressions (the ""Count"").
+2. If Tickets reasonably disputes the Count, it may select an independent auditor of its choice to conduct the audit.
+3. The audit must not interfere to any material extent with MP3.com's operations.
+4. If the auditor determines that MP3.com overstated the Count by more than 5%, MP3.com must pay the cost of the audit and either refund the difference or credit the appropriate amount of Impressions to Tickets' account.
+5. Tickets is also entitled, upon request, to access pertinent statistics related to Impressions for the contract period.","1. (p. 1) Tickets shall have the right to audit MP3.com's records in this regard.
+2. (p. 1) Tickets shall have the right to select the independent auditor of its choice to conduct an audit of MP3.com's records (the ""Audit"").
+3. (p. 1) conducted in such a way so as not to interfere to any material extent with MP3.com's operations.
+4. (p. 1) determines that MP3.com overstated the Count by more than five percent (5%), than MP3.com shall pay the cost of the Audit and shall refund Tickets the difference between the amount originally paid and the amount which should have been paid, or MP3.com shall credit the appropriate amount of Impressions to Tickets' account.
+5. (p. 1) Upon request, Tickets shall have access to pertinent statistics related to Impressions covering the period of this contract.",missing_label,,Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Change Of Control,"Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?","1. If another entity acquires substantially all of Tickets' assets, Tickets may assign the Agreement without MP3.com's consent.
+2. Outside that exception, Tickets needs MP3.com's written consent to assign the Agreement, and MP3.com must grant or deny it promptly and not withhold it unreasonably. The clause refers to assignment and does not specifically mention mergers, stock sales or assignment by operation of law.
+3. For MP3.com, the assignment clause states no consent requirement in favor of Tickets; it instead provides that MP3.com's successors and assigns are bound by the Agreement.","1. (p. 2) Tickets may assign this Agreement without MP3.com's consent if another entity acquires substantially all the assets of Tickets
+2. (p. 2) This Agreement may not be assigned by Tickets without MP3.com's written consent, which shall be promptly granted or denied and not unreasonably withheld
+3. (p. 2) MP3.com intends to, and does, bind its successors and assigns to the terms of this Agreement.",supported_no,"Consent is needed to assign, but sale of substantially all assets is expressly excepted.",Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Exclusivity,"Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all “requirements” from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating or working with other parties), whether during the contract or after the contract ends (or both).","1. Yes. The agreement contains an exclusivity commitment: Tickets.com is MP3.com's exclusive partner/source for sports, entertainment, and travel tickets.
+2. The exclusivity is stated to apply during the term of the agreement.","1. (p. 1) Tickets shall be MP3.com's exclusive partner/source for sports, entertainment, and travel tickets
+2. (p. 1) During the term of this Agreement, Tickets shall be MP3.com's exclusive partner/source",missing_label,,Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Non-Disparagement,Is there a requirement on a party not to disparage the counterparty?,"1. The closest provision in the passages is a mutual warranty, not an express non-disparagement clause: each party represents and warrants that its sites will not be defamatory or trade libelous.
+2. This warranty covers the content of each party's sites generally and does not specifically mention statements about the counterparty.
+3. A party that breaches this warranty must defend, indemnify and hold harmless the other party for resulting losses.","1. (p. 1) Each party represents and warrants that its sites will not:
+1. (p. 1) (iv) be defamatory or trade libelous
+2. (p. 1) warrants that its sites will not:
+3. (p. 1) Each party agrees to defend, indemnify and hold harmless the other
+3. (p. 2) any breach of the foregoing representations or warranties",supported_no,Says there is no express clause and names the closest one.,Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Post-Termination Services,"Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?","1. Yes. Payments that accrued before the termination date remain due and payable after termination.
+2. Sections 6, 7, and 8 of the agreement survive termination.
+3. Surviving Section 6 includes each party's obligation to defend, indemnify and hold harmless the other party.
+4. Surviving Section 7 bars liability for special, indirect, incidental or consequential damages, except for claims arising under Section 6.
+5. Surviving Section 8 requires claims related to the agreement to be brought exclusively in state or federal courts in San Diego County, California.","1. (p. 1) Any payments which have accrued prior to the date of termination shall remain due and payable.
+2. (p. 1) Sections 6, 7, and 8 shall survive termination of this agreement.
+3. (p. 1) Each party agrees to defend, indemnify and hold harmless the other and its shareholders, directors, officers, agents and employees
+3. (p. 1) Sections 6, 7, and 8 shall survive termination of this agreement.
+4. (p. 2) Except for claims arising under section 6, in no event will either party be liable for any special, indirect, incidental or consequential damages.
+5. (p. 2) Any claim arising out of or related to this Agreement must be brought exclusively in the state or federal courts located in San Diego County, California",missing_label,,Claude
+TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT.PDF,Third Party Beneficiary,Is there a non-contracting party who is a beneficiary to some or all of the clauses in the contract and therefore can enforce its rights against a contracting party?,"1. Yes, in part: some non-contracting parties benefit from the indemnity clause, because each party must defend, indemnify and hold harmless the other party's shareholders, directors, officers, agents and employees.
+2. The indemnity covers losses arising from breach of the representations or warranties, claims from the sale or license of either party's goods or services, and any other act, omission or representation by either party.
+3. The indemnity is worded as a promise made by each contracting party, and the passages do not expressly say that these non-contracting persons can enforce it themselves, so their right to sue directly is not settled by the text provided.","1. (p. 1) Each party agrees to defend, indemnify and hold harmless
+1. (p. 1) the other and its shareholders, directors, officers, agents and employees
+2. (p. 2) any breach of the foregoing representations or warranties; (b) any claim arising
+2. (p. 2) from the sale or license of either party's goods or services; or (c) any other
+2. (p. 2) act, omission or representation by either party
+3. (p. 1) Each party agrees to defend, indemnify and hold harmless",overreach,"Statement 1 says yes, but statement 3 admits the text does not say they can enforce it, which the question asks.",Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Change Of Control,"Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?","1. The Company needs the Provider's consent to sell, transfer or otherwise dispose of any part of the Fiber Ring Assets, so an asset transfer that includes them would require consent.
+2. Sales and leases of capacity or of individual fiber strands in the ordinary course of business are excepted from this consent requirement.
+3. The Provider may not withhold consent if the transferee assumes in writing all of the Company's obligations under the Agreement and all governmental approvals have been obtained.
+4. The Provider may assign the Agreement by giving the Company written notice.
+5. Either party may terminate at any time without liability on 180 days' written notice; this general right is not conditioned on a change of control.","1. (p. 3) The Company shall not sell, transfer or otherwise attempt to convey or dispose of any part
+1. (p. 3) the Provider consents to such transaction
+2. (p. 3) other than sales and leases of capacity or of individual fiber strands in the ordinary and usual course of business
+3. (p. 3) which consent will not be withheld if, (a) the proposed transferee consents in writing to the assumption
+3. (p. 3) all governmental approvals (under City Rights Agreements or otherwise) have been obtained
+4. (p. 5) This Agreement and the rights and obligations hereunder may be assigned by the
+4. (p. 5) Provider upon written notice to the Company.
+5. (p. 1) either party may terminate this Agreement at any time without liability by
+5. (p. 1) providing one hundred eighty (180) days written notice to the other party.",unsure,Consent is needed to transfer the Fiber Ring Assets; unclear if that is a change of control of the party.,Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Liquidated Damages,Does the contract contain a clause that would award either party liquidated damages for breach or a fee upon the termination of a contract (termination fee)?,"1. The passages do not show a termination fee: either party may terminate at any time without liability by giving 180 days' written notice.
+2. The passages do not show a liquidated damages clause: for negligence causing property loss or damage, liability is the amount of direct damages proven, not a pre-set sum.
+3. For other damages not excluded, liability is limited to the lesser of direct damages proven or the amount the Company paid in the prior twelve months, which is a cap on liability rather than a liquidated damages award.
+4. The closest related provision is a pro rata refund of the Service Fee to the Company when the Provider fails or is unable to perform for more than two weeks, which is a refund of fees and is not described as liquidated damages or a termination fee.","1. (p. 1) either party may terminate this Agreement at any time without liability by
+1. (p. 1) providing one hundred eighty (180) days written notice to the other party.
+2. (p. 4) NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;
+3. (p. 4) (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS
+4. (p. 4) refund to the Company a pro rata portion of the Service Fee for any period in excess of two (2) weeks during which the Provider fails to or is unable",supported_no,,Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Price Restrictions,"Is there a restriction on the ability of a party to raise or reduce prices of technology, goods, or services provided?","1. Yes. The Service Fee is set at $40,000 per month for each of the first twelve months of the Agreement.
+2. The Service Fee is increased on each anniversary of the Agreement's commencement, by a percentage tied to actual increases, if any, in the Provider's cost of providing the Services.
+3. Charges for Repairs and other work not specified in Section 2.1(a) are set at the Provider's actual cost plus a 10% service/overhead fee.
+4. The Provider must provide maintenance at the fixed rate regardless of how many legitimate service requests the Company makes.","1. (p. 2) In each of the first twelve months of this Agreement, the Company shall pay to the Provider $40,000 per month in exchange for the Services (the “Service Fee”).
+2. (p. 2) Upon each anniversary of the commencement of this Agreement, the Service Fee shall be increased by a percentage that reflects the actual increases in the Provider’s cost of providing the Services, if any.
+3. (p. 2) at a rate equal to the Provider’s actual cost plus 10% service/overhead fee
+4. (p. 4) The Provider shall provide maintenance under this Agreement for the fixed rate without regard to the number of legitimate service requests by the Company.",missing_label,"Fee fixed for 12 months, then increases tied to actual cost.",Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Uncapped Liability,Is a party’s liability uncapped upon the breach of its obligation in the contract? This also includes uncap liability for a particular type of breach such as IP infringement or breach of confidentiality obligation.,"1. Liability for bodily injury or death proximately caused by a party's negligence is not subject to a fixed monetary cap; it equals the direct damages proven.
+2. Liability for loss or damage to real or tangible personal property proximately caused by a party's negligence is likewise set at the direct damages proven, with no fixed monetary cap.
+3. Liability for damages arising from a party's willful or intentional misconduct is also set at the direct damages proven, with no fixed monetary cap.
+4. The limitations of liability do not apply to the Company's obligation to pay the Service Fees.
+5. Liability is not uncapped for all other damages: in any twelve-month period it is limited to the lesser of direct damages proven or the amount the Company paid the Provider in the twelve months before the claim.
+6. The liability limits expressly cover breach of contract claims, so an ordinary breach that falls outside the listed categories is subject to the cap.
+7. The Provider is not liable for incidental or consequential damages arising out of the provision of the services or repairs.","1. (p. 4) FOR BODILY INJURY OR DEATH TO ANY PERSON PROXIMATELY CAUSED BY A PARTY’S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN
+2. (p. 4) FOR LOSS OR DAMAGE TO REAL PROPERTY OR TANGIBLE PERSONAL PROPERTY PROXIMATELY CAUSED BY A PARTY’S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN
+3. (p. 4) FOR ANY DAMAGES ARISING OUT OF THE WILLFUL OR INTENTIONAL MISCONDUCT OF A PARTY, THE AMOUNT OF DIRECT DAMAGES PROVEN
+4. (p. 4) The foregoing limitations do not apply to the Company’s obligation to pay the Service Fees.
+5. (p. 4) PARTY’S LIABILITY TO THE OTHER PARTY DURING ANY TWELVE (12) MONTH PERIOD SHALL BE LIMITED TO THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM.
+6. (p. 4) CAUSES OF ACTIONS AND CLAIMS, INCLUDING, WITHOUT LIMITATION, BREACH OF CONTRACT, BREACH OF WARRANTY, NEGLIGENCE, STRICT LIABILITY, MISREPRESENTATION AND OTHER TORTS
+6. (p. 4) FOR ALL OTHER DAMAGES OTHER THAN THOSE SET FORTH ABOVE AND NOT EXCLUDED UNDER THIS AGREEMENT
+7. (p. 4) THE PROVIDER SHALL NOT BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES",missing_label,,Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Volume Restriction,"Is there a fee increase or consent requirement, etc. if one party’s use of the product/services exceeds certain threshold?","1. The passages do not state a numeric usage threshold, but there is an extra charge when the Company requests work beyond the specified services: Repairs and any services or work not specified in Section 2.1(a) are billed in addition to the Service Fee.
+2. That additional work is charged at the Provider's actual cost plus a 10% service/overhead fee.
+3. The Service Fee itself increases on each anniversary based on actual increases in the Provider's cost of providing the Services, rather than on the Company's level of use.","1. (p. 2) any Repairs or any other services or other work not specified in Section 2.1(a) hereof requested by the Company shall be billed to the Company, in addition to the Service Fee as adjusted
+2. (p. 2) at a rate equal to the Provider’s actual cost plus 10% service/overhead fee
+3. (p. 2) Upon each anniversary of the commencement of this Agreement, the Service Fee shall be increased by a percentage that reflects the actual increases in the Provider’s cost of providing the Services, if any.",overreach,Statement 1: a charge for out-of-scope work is not a usage threshold.,Claude
+UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT.PDF,Warranty Duration,"What is the duration of any warranty against defects or errors in technology, products, or services provided under the contract?","1. All implied warranties last only for the duration of the Agreement.
+2. The Agreement's initial term is five years from its commencement date, except as otherwise provided in the Agreement.
+3. The Agreement, and so the implied warranty period tied to it, extends automatically month to month unless a party gives written notice at least 30 days before the current term expires.
+4. The duration may be cut short, because either party may terminate the Agreement at any time on 180 days' written notice.
+5. The clause titled ""Limited Warranty"" states no separate warranty period; it commits the Provider to provide maintenance under the Agreement at a fixed rate regardless of the number of legitimate service requests.","1. (p. 4) ALL IMPLIED WARRANTIES ARE LIMITED TO THE DURATION OF THIS AGREEMENT.
+2. (p. 1) will remain in effect for the period of five (5) years, except as otherwise provided herein
+3. (p. 1) This Agreement will extend automatically for monthly periods unless either party to this Agreement notifies the other party in writing at least thirty (30) days before the expiration of the then current term.
+3. (p. 4) ALL IMPLIED WARRANTIES ARE LIMITED TO THE DURATION OF THIS AGREEMENT.
+4. (p. 1) either party may terminate this Agreement at any time without liability by providing one hundred eighty (180) days written notice to the other party
+5. (p. 4) The Provider shall provide maintenance under this Agreement for the fixed rate without regard to the number of legitimate service requests by the Company.",missing_label,Implied warranties only.,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Affiliate License-Licensor,Does the contract contain a license grant by affiliates of the licensor or that includes intellectual property of affiliates of the licensor?,"1. The passages show no such license grant; instead, the agreement states that nothing in it gives either party a right or license under the intellectual property of the other party or of the Sponsor.
+2. Property provided by a party that it owned or controlled remains solely that party's property.
+3. The intellectual property transfers that do appear are assignments between VS and PPD (or the Sponsor) of rights developed using the other's Confidential Information, not licenses, and they do not mention affiliates as grantors.
+4. Affiliates are mentioned in the passages only in connection with confidentiality, where the terms Disclosing Party and Receiving Party may include an affiliate of either party.","1. (p. 8) Nothing contained herein, nor the delivery of any information to either party hereunder, shall be deemed to grant the other party a right or license under any patent or patent application or to any know-how, technology, invention or other intellectual property of the other party or of the Sponsor.
+2. (p. 9) which are provided to either party and which were owned or controlled by the providing party (“Originator”) shall remain the sole property of the Originator.
+3. (p. 9) VS hereby assigns to PPD (or Sponsor as the case may be) all rights that VS may have in any invention, technology, know-how or other intellectual property which is developed with use of Confidential Information provided to VS by PPD.
+3. (p. 9) PPD hereby assigns to VS all rights that PPD may have in any invention, technology, know-how or other intellectual property which is developed with use of Confidential Information provided to PPD by VS.
+4. (p. 8) the understanding that either term may include, as applicable, an affiliate of either party",supported_no,,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Irrevocable Or Perpetual License,Does the contract contain a license grant that is irrevocable or perpetual?,"1. No. The intellectual property clause states that nothing in the agreement is deemed to grant the other party a right or license to a party's intellectual property, which would exclude an irrevocable or perpetual license.
+2. The same disclaimer also covers the Sponsor's intellectual property.","1. (p. 8) Nothing contained herein, nor the delivery of any information to either party hereunder, shall be deemed to grant
+1. (p. 8) the other party a right or license under any patent or patent application or to any know-how, technology, invention or other intellectual property of the
+2. (p. 8) other party or of the Sponsor.",supported_no,,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Joint Ip Ownership,Is there any clause providing for joint or shared ownership of intellectual property between the parties to the contract?,"1. The passages do not themselves establish joint ownership of intellectual property resulting from development of a Joint Solution; they leave ownership rights in it to a separate written agreement.
+2. That separate agreement may include an applicable Work Order and/or an amendment to the Agreement, called an ""Intellectual Property Amendment"".
+3. Property that one party owned or controlled and provided to the other is not shared; it remains solely the providing party's property.
+4. The Agreement also does not grant either party a right or license under the other party's patents, know-how, technology or other intellectual property.","1. (p. 9) shall be addressed by the parties by separate written agreement
+2. (p. 9) an applicable Work Order and/or an amendment to this Agreement (“Intellectual Property Amendment”)
+3. (p. 9) which were owned or controlled by the providing party (“Originator”) shall remain the sole
+4. (p. 8) the other party a right or license under any patent or patent application or to any know-how, technology, invention or other intellectual property of the",supported_no,,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",License Grant,Does the contract contain a license granted by one party to its counterparty?,"1. The passages do not show a license grant; the Intellectual Property section states that nothing in the agreement, nor the delivery of information under it, is deemed to grant the other party a right or license under any patent, know-how, technology, invention or other intellectual property.
+2. Property that one party provides to the other remains solely owned by the party that provided it.
+3. Ownership rights in intellectual property resulting from development of a Joint Solution are left to a separate written agreement, which may include a Work Order or an amendment.","1. (p. 8) Nothing contained herein, nor the delivery of any information to either party hereunder, shall be deemed to grant the other party a right or license under any patent or patent application or to any know-how, technology, invention or other intellectual property of the other party or of the Sponsor.
+2. (p. 9) which are provided to either party and which were owned or controlled by the providing party (“Originator”) shall remain the sole property of the Originator.
+3. (p. 9) that results out of the development of a Joint Solution shall be addressed by the parties by separate written agreement which may include, an applicable Work Order and/or an amendment to this Agreement",supported_no,,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Non-Compete,Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?,"1. There is a restriction tied to the Joint Solution: neither party may utilize it where the client has rejected the involvement of either party.
+2. The Joint Solution may be used only where the client has retained both parties' services in furtherance of it.
+3. This restriction does not extend to services outside the Joint Solution, which a party may perform regardless of whether the client selects or rejects the other party.
+4. A party that discovers new technology and shares it is not prohibited from using it without the other party's involvement, to the extent the other party elects not to integrate or use it.","1. (p. 3) nothing contained herein shall enable either party to utilize the Joint Solution where the client has rejected the involvement of either party
+2. (p. 3) the Joint Solution shall only be utilized where both parties’ services in furtherance of the Joint Solution have been retained by the client
+3. (p. 3) a client’s selection or rejection of either party for services outside the Joint Solution shall in no way impact or impede a party from performing such services
+4. (p. 3) to the extent such other party elects not to integrate or otherwise use such technology, the discovering party shall not be prohibited from using that technology without the other party’s involvement",overreach,Statement 1: limits on using the Joint Solution are not a restriction on competing.,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Post-Termination Services,"Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?","1. Yes. Obligations in a listed set of sections (4, 5, 9, 10, 12, 13, 15, 19 and 23) survive termination of the Agreement or any Work Order.
+2. The surviving obligations include Section 4, with any payments due upon termination governed by Section 11.
+3. After expiration or termination of the Agreement, active Work Orders issued beforehand remain subject to the Agreement's terms for as long as they remain active.
+4. If a party terminates without cause on ninety days' prior written notice, outstanding Work Orders continue to be governed by the Agreement's terms.","1. (p. 13) 5, 9, 10, 12, 13, 15, 19 and 23 hereof and herein shall survive termination of this Agreement or any Work Order.
+1. (p. 13) The obligations of the parties contained in Sections 4
+2. (p. 13) provided that any payments due upon termination shall be governed in accordance with Section 11
+3. (p. 1) Upon any expiration or termination of this Agreement, all active Work Orders issued prior to such expiration or termination shall remain subject to the terms and conditions contained herein so long as such Work Order remains active.
+4. (p. 9) Either party may terminate this Agreement, without cause, upon ninety (90) days prior written notice to the other party, provided, however, that all outstanding Work Orders shall continue to be governed by the terms and conditions hereof.",missing_label,,Claude
+"VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.PDF",Unlimited/All-You-Can-Eat-License,"Is there a clause granting one party an “enterprise,” “all you can eat” or unlimited usage license?","1. No. The Intellectual Property clause says nothing in the agreement grants either party a right or license to the other party's intellectual property, which would exclude an enterprise, ""all you can eat"" or unlimited usage license to it.
+2. Use of the Joint Solution is also restricted rather than unlimited: it may be used only where the client has retained both parties' services for it.","1. (p. 8) Nothing contained herein, nor the delivery of any information to either party hereunder, shall be deemed to grant the other party a right or license under any patent or patent application or to any know-how, technology, invention or other intellectual property of the other party or of the Sponsor.
+2. (p. 3) the Joint Solution shall only be utilized where both parties’ services in furtherance of the Joint Solution have been retained by the client.",supported_no,,Claude
