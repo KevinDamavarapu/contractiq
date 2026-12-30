@@ -17,6 +17,7 @@ data/raw/
 data/processed/
 chroma_db/
 users.db
+docker_data/
 
 # --- Editor/ OS ---
 .vscode/
