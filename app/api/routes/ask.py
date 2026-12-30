@@ -1,11 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
-from app.api.dependencies import get_answer_service, get_current_user
+from app.api.dependencies import get_answer_service, get_current_user, get_user_store
 from app.api.schemas.ask import AskRequest, AskResponse
 from app.generation.service import AnswerService
-from app.storage.user_store import User
+from app.storage.user_store import User, UserStore
 
 router = APIRouter(tags=["ask"])
 
@@ -14,9 +14,12 @@ router = APIRouter(tags=["ask"])
 def ask(
     request: AskRequest,
     user: Annotated[User, Depends(get_current_user)],
+    users: Annotated[UserStore, Depends(get_user_store)],
     service: Annotated[AnswerService, Depends(get_answer_service)],
 ) -> AskResponse:
-    """Answer a question about the indexed contracts, with citations."""
+    """Answer a question about one of the user's contracts, with citations."""
+    if not users.can_access(user.id, request.doc_id):
+        raise HTTPException(status_code=404, detail="Contract not found.")
     answer = service.answer(request.question, doc_id=request.doc_id)
     return AskResponse(
         sufficient_evidence=answer.sufficient_evidence,

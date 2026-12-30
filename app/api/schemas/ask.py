@@ -11,7 +11,7 @@ class AskRequest(BaseModel):
     question: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
     ]
-    doc_id: str | None = None
+    doc_id: Annotated[str, StringConstraints(min_length=1)]
 
 
 class AskResponse(BaseModel):

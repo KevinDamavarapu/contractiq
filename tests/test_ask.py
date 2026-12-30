@@ -55,8 +55,10 @@ def users(tmp_path):
 
 @pytest.fixture
 def client(users) -> TestClient:
-    """A client that sends a valid API key with every request."""
-    return TestClient(app, headers={"X-API-Key": users.create_user("alice")})
+    """A client that sends alice's API key. She may query only the contract "doc"."""
+    key = users.create_user("alice")
+    users.grant_access(users.find_by_key(key).id, "doc")
+    return TestClient(app, headers={"X-API-Key": key})
 
 
 def test_ask_returns_statements_with_citations(client, service):
@@ -69,20 +71,29 @@ def test_ask_returns_statements_with_citations(client, service):
 
 
 def test_rejected_claims_are_counted_but_not_shown(client, service):
-    response = client.post("/ask", json={"question": "When?"})
+    response = client.post("/ask", json={"question": "When?", "doc_id": "doc"})
     assert response.json()["rejected_count"] == 1
     assert "unsupported claim" not in response.text
 
 
-@pytest.mark.parametrize("body", [{}, {"question": "   "}, {"question": "x" * 1001}])
-def test_invalid_question_is_rejected_before_the_pipeline_runs(client, service, body):
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"question": "   ", "doc_id": "doc"},
+        {"question": "x" * 1001, "doc_id": "doc"},
+        {"question": "When?"},
+        {"question": "When?", "doc_id": ""},
+    ],
+)
+def test_invalid_request_is_rejected_before_the_pipeline_runs(client, service, body):
     assert client.post("/ask", json=body).status_code == 422
     assert service.calls == []
 
 
 def test_generation_failure_returns_502_without_details(client, service):
     service.error = GenerationError("secret detail")
-    response = client.post("/ask", json={"question": "When?"})
+    response = client.post("/ask", json={"question": "When?", "doc_id": "doc"})
     assert response.status_code == 502
     assert "secret detail" not in response.text
 
@@ -90,7 +101,9 @@ def test_generation_failure_returns_502_without_details(client, service):
 @pytest.mark.parametrize("headers", [{}, {"X-API-Key": ""}, {"X-API-Key": "ciq_wrong"}])
 def test_missing_or_wrong_key_is_rejected_before_the_pipeline_runs(users, service, headers):
     users.create_user("alice")
-    response = TestClient(app).post("/ask", json={"question": "When?"}, headers=headers)
+    response = TestClient(app).post(
+        "/ask", json={"question": "When?", "doc_id": "doc"}, headers=headers
+    )
     assert response.status_code == 401
     assert service.calls == []
 
@@ -101,7 +114,19 @@ def test_pipeline_is_not_built_for_a_wrong_key(users):
 
     app.dependency_overrides[get_answer_service] = build_service
     try:
-        response = TestClient(app).post("/ask", json={"question": "When?"})
+        response = TestClient(app).post("/ask", json={"question": "When?", "doc_id": "doc"})
     finally:
         app.dependency_overrides.pop(get_answer_service)
     assert response.status_code == 401
+
+
+def test_contract_of_another_user_looks_like_a_missing_one(client, users, service):
+    bob = users.find_by_key(users.create_user("bob"))
+    users.grant_access(bob.id, "bobs-contract")
+    responses = [
+        client.post("/ask", json={"question": "When?", "doc_id": doc_id})
+        for doc_id in ("bobs-contract", "no-such-contract")
+    ]
+    assert [response.status_code for response in responses] == [404, 404]
+    assert responses[0].json() == responses[1].json()
+    assert service.calls == []
