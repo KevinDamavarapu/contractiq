@@ -18,7 +18,7 @@ English, and get answers with citations to the exact source passages.
 | 4. Retrieval: BM25, semantic, hybrid, reranking | ✅ Done |
 | 5. Grounded answer generation with citations | ✅ Done |
 | 6. Evaluation (Precision@K, Recall@K, MRR, faithfulness) | ✅ Done |
-| 7. Production: auth, prompt-injection safeguards, logging, Docker | Planned |
+| 7. Production: auth, prompt-injection safeguards, logging, Docker | ✅ Done |
 | 8. Streamlit interface and deployment | Planned |
 
 **Dataset:** [CUAD](https://www.atticusprojectai.org/cuad), 510 commercial
@@ -29,7 +29,7 @@ An 8-document sample is included in [data/sample](data/sample/).
 
 Python 3.11 · FastAPI · Pydantic · pytest · sentence-transformers (local
 `BAAI/bge-small-en-v1.5` embeddings, `cross-encoder/ms-marco-MiniLM-L-6-v2`
-reranker) · Chroma · rank-bm25 · Claude API. Planned: LangSmith, Streamlit, Docker.
+reranker) · Chroma · SQLite · rank-bm25 · Claude API · Docker. Planned: Streamlit.
 
 ## Getting started (Windows / PowerShell)
 
@@ -38,7 +38,7 @@ git clone https://github.com/KevinDamavarapu/contractiq.git
 cd contractiq
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 Copy-Item .env.example .env   # then edit .env with your own values
 uvicorn app.main:app --reload
 ```
@@ -61,7 +61,8 @@ Set `LLM_API_KEY` in `.env` to a Claude API key, then ask about a sample contrac
 python -m experiments.m5_ask "Which state's law governs this agreement?"
 ```
 
-The API offers the same pipeline as `POST /ask` for contracts in its own index.
+The API offers the same pipeline as `POST /ask` for contracts in its own index. It
+needs an API key and access to the contract (see [Production features](#production-features-m7)).
 
 **How an answer is built**
 1. Hybrid search + reranking picks 5 passages.
@@ -162,6 +163,37 @@ Faithfulness: 449 of 453 statements (99%) are supported by the passages.
 
 Reproduce with `python -m experiments.m6_run`, then `m6_refusals` and `m6_judge`.
 
+## Production features (M7)
+
+- **API keys:** `/ask` needs an `X-API-Key` header. Only a SHA-256 hash of each
+  key is stored.
+- **Document access:** users can query only contracts granted to them. Any other
+  contract gives the same 404 as one that doesn't exist, so nobody can find out
+  which contracts are indexed.
+- **Prompt injection:** contract text can't close its passage or fake a question
+  tag. In 12 test runs with hidden instructions (4 attacks, 3 runs each), Claude
+  followed none of them. Reproduce with `python -m experiments.m7_injection`.
+- **Logging:** one request ID links the user, retrieval time, Claude time and
+  token usage. Questions, contract text and API keys are not logged.
+- **Docker:** the image runs as a non-root user and contains no secrets or data.
+
+Add a user and give them access to an indexed contract:
+
+```powershell
+python -m app.auth.create_user NAME
+python -m app.auth.grant_access NAME DOC_ID
+```
+
+### Run with Docker
+
+```powershell
+docker compose up -d --wait   # the first start downloads the models
+docker compose exec api python -m app.auth.create_user NAME
+docker compose down
+```
+
+Data is kept in `docker_data/`, separate from a run without Docker.
+
 ## Limitations
 
 - No OCR: scanned PDFs yield no text. DOCX headers, footers, footnotes, text
@@ -178,6 +210,9 @@ Reproduce with `python -m experiments.m6_run`, then `m6_refusals` and `m6_judge`
 - There is no upload endpoint yet: `/ask` only sees contracts indexed from Python.
 - Retrieved passages are sent to the Claude API, so don't index contracts you
   aren't allowed to share with it.
+- Prompt injection was tested with one question and four simple attacks only. A
+  false claim that quotes the attacker's own sentence passes the citation check.
+- There is no rate limit, and no command yet to replace or revoke an API key.
 
 ## Project structure
 
@@ -186,9 +221,11 @@ app/
 ├── main.py            # FastAPI app: assembles the routers
 ├── api/               # HTTP endpoints and request/response models
 ├── core/config.py     # Typed settings from environment variables / .env
+├── core/log_setup.py  # Log format with a request ID on every line
+├── auth/              # API keys, and commands to add users and grant access
 ├── ingestion/         # Loaders (PDF, DOCX, TXT), cleaning, chunking
 ├── embeddings/        # Local sentence-transformers embedder
-├── storage/           # Chroma vector store
+├── storage/           # Chroma vector store; SQLite users and document access
 ├── indexing.py        # Load → chunk → embed → store one document
 ├── retrieval/         # Semantic, BM25, hybrid (RRF) and reranking retrievers
 ├── generation/        # Prompt, Claude client, citation check, answer service
