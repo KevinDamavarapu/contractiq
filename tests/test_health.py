@@ -23,3 +23,12 @@ def test_health_reports_injected_settings() -> None:
         app.dependency_overrides.clear()
 
     assert response.json()["environment"] == "test"
+
+
+def test_pipeline_is_loaded_at_startup(monkeypatch) -> None:
+    loads = []
+    monkeypatch.setattr("app.main.get_answer_service", lambda: loads.append("loaded"))
+    with TestClient(app) as started:
+        assert loads == ["loaded"]
+        assert started.get("/health").status_code == 200
+    assert loads == ["loaded"]

@@ -1,11 +1,13 @@
 import logging
 import time
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from app.api.dependencies import get_answer_service
 from app.api.routes import ask, health
 from app.core.config import get_settings
 from app.core.log_setup import configure_logging, request_id_var
@@ -14,10 +16,22 @@ from app.generation.llm import GenerationError
 logger = logging.getLogger(__name__)
 settings = get_settings()
 configure_logging(settings.log_level)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Load the models before the first request, so that no user has to wait for them."""
+    start = time.perf_counter()
+    get_answer_service()
+    logger.info("pipeline_load_seconds=%.2f", time.perf_counter() - start)
+    yield
+
+
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description="Evidence-grounded question answering over legal contracts.",
+    lifespan=lifespan,
 )
 
 app.include_router(health.router)
