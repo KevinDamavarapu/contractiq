@@ -1,5 +1,7 @@
 """Send a prompt to an LLM and get back a GeneratedAnswer."""
 
+import logging
+import time
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -8,6 +10,8 @@ from pydantic import ValidationError
 
 from app.core.config import Settings
 from app.generation.models import GeneratedAnswer
+
+logger = logging.getLogger(__name__)
 
 
 class GenerationError(Exception):
@@ -51,6 +55,7 @@ class ClaudeClient:
 
     def generate(self, system: str, user: str) -> GeneratedAnswer:
         """Return Claude's answer; raise GenerationError if there is no complete one."""
+        start = time.perf_counter()
         try:
             response = self._client.messages.create(
                 model=self._model,
@@ -66,6 +71,15 @@ class ClaudeClient:
         self.usage.calls += 1
         self.usage.input_tokens += response.usage.input_tokens
         self.usage.output_tokens += response.usage.output_tokens
+
+        logger.info(
+            "model=%s stop_reason=%s input_tokens=%d output_tokens=%d seconds=%.2f",
+            self._model,
+            response.stop_reason,
+            response.usage.input_tokens,
+            response.usage.output_tokens,
+            time.perf_counter() - start,
+        )
 
         if response.stop_reason != "end_turn":
             raise GenerationError(f"Claude stopped early: {response.stop_reason}")

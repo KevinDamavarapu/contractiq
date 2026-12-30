@@ -1,3 +1,4 @@
+import logging
 from types import SimpleNamespace
 
 import anthropic
@@ -89,3 +90,10 @@ def test_unfinished_response_still_counts_as_usage():
     with pytest.raises(GenerationError):
         client.generate("rules", "question")
     assert client.usage == TokenUsage(calls=1, input_tokens=100, output_tokens=20)
+
+
+def test_tokens_are_logged_without_the_prompt(caplog):
+    caplog.set_level(logging.INFO, logger="app")
+    ClaudeClient(Settings(), FakeAnthropic()).generate("rules", "SECRET question")
+    assert "input_tokens=100 output_tokens=20" in caplog.text
+    assert "SECRET" not in caplog.text

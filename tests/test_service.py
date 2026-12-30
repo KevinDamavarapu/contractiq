@@ -1,3 +1,5 @@
+import logging
+
 import pytest
 
 from app.generation.models import Citation, GeneratedAnswer, Statement
@@ -73,3 +75,11 @@ def test_blank_question_is_rejected_before_retrieval():
 def test_top_k_must_be_positive():
     with pytest.raises(ValueError, match="top_k"):
         AnswerService(FakeRetriever([]), FakeLLM(), top_k=0)
+
+
+def test_retrieval_is_logged_without_the_question_or_the_passages(caplog):
+    caplog.set_level(logging.INFO, logger="app")
+    AnswerService(FakeRetriever([PASSAGE]), FakeLLM()).answer("SECRET question")
+    assert "passages=1 retrieval_seconds=" in caplog.text
+    assert "SECRET" not in caplog.text
+    assert PASSAGE.text not in caplog.text

@@ -1,9 +1,14 @@
 """Answer a question from the indexed contracts: retrieve, generate, verify."""
 
+import logging
+import time
+
 from app.generation.llm import LLMClient
 from app.generation.prompt import SYSTEM_PROMPT, build_user_message
 from app.generation.verify import VerifiedAnswer, verify_answer
 from app.retrieval.models import Retriever
+
+logger = logging.getLogger(__name__)
 
 
 class AnswerService:
@@ -20,7 +25,10 @@ class AnswerService:
         """Answer from the top_k passages, optionally limited to one document."""
         if not question.strip():
             raise ValueError("question must not be blank")
+        start = time.perf_counter()
         results = self._retriever.retrieve(question, k=self._top_k, doc_id=doc_id)
+        logger.info("passages=%d retrieval_seconds=%.2f", len(results), time.perf_counter() - start)
+
         if not results:
             return VerifiedAnswer(
                 sufficient_evidence=False, statements=[], rejected=[], passages=[]
