@@ -16,6 +16,7 @@ __pycache__/
 data/raw/
 data/processed/
 chroma_db/
+users.db
 
 # --- Editor/ OS ---
 .vscode/

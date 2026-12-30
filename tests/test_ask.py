@@ -1,12 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.dependencies import get_answer_service
+from app.api.dependencies import get_answer_service, get_user_store
 from app.generation.llm import GenerationError
 from app.generation.verify import VerifiedAnswer, VerifiedCitation, VerifiedStatement
 from app.main import app
-
-client = TestClient(app)
+from app.storage.user_store import UserStore
 
 CITATION = VerifiedCitation(
     chunk_id="doc:0",
@@ -43,10 +42,24 @@ def service():
     fake = FakeService()
     app.dependency_overrides[get_answer_service] = lambda: fake
     yield fake
-    app.dependency_overrides.clear()
+    app.dependency_overrides.pop(get_answer_service)
 
 
-def test_ask_returns_statements_with_citations(service):
+@pytest.fixture
+def users(tmp_path):
+    store = UserStore(str(tmp_path / "users.db"))
+    app.dependency_overrides[get_user_store] = lambda: store
+    yield store
+    app.dependency_overrides.pop(get_user_store)
+
+
+@pytest.fixture
+def client(users) -> TestClient:
+    """A client that sends a valid API key with every request."""
+    return TestClient(app, headers={"X-API-Key": users.create_user("alice")})
+
+
+def test_ask_returns_statements_with_citations(client, service):
     response = client.post("/ask", json={"question": " When are fees due? ", "doc_id": "doc"})
     assert response.status_code == 200
     body = response.json()
@@ -55,20 +68,40 @@ def test_ask_returns_statements_with_citations(service):
     assert service.calls == [("When are fees due?", "doc")]
 
 
-def test_rejected_claims_are_counted_but_not_shown(service):
+def test_rejected_claims_are_counted_but_not_shown(client, service):
     response = client.post("/ask", json={"question": "When?"})
     assert response.json()["rejected_count"] == 1
     assert "unsupported claim" not in response.text
 
 
 @pytest.mark.parametrize("body", [{}, {"question": "   "}, {"question": "x" * 1001}])
-def test_invalid_question_is_rejected_before_the_pipeline_runs(service, body):
+def test_invalid_question_is_rejected_before_the_pipeline_runs(client, service, body):
     assert client.post("/ask", json=body).status_code == 422
     assert service.calls == []
 
 
-def test_generation_failure_returns_502_without_details(service):
+def test_generation_failure_returns_502_without_details(client, service):
     service.error = GenerationError("secret detail")
     response = client.post("/ask", json={"question": "When?"})
     assert response.status_code == 502
     assert "secret detail" not in response.text
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-API-Key": ""}, {"X-API-Key": "ciq_wrong"}])
+def test_missing_or_wrong_key_is_rejected_before_the_pipeline_runs(users, service, headers):
+    users.create_user("alice")
+    response = TestClient(app).post("/ask", json={"question": "When?"}, headers=headers)
+    assert response.status_code == 401
+    assert service.calls == []
+
+
+def test_pipeline_is_not_built_for_a_wrong_key(users):
+    def build_service():
+        pytest.fail("the pipeline was built for an unknown user")
+
+    app.dependency_overrides[get_answer_service] = build_service
+    try:
+        response = TestClient(app).post("/ask", json={"question": "When?"})
+    finally:
+        app.dependency_overrides.pop(get_answer_service)
+    assert response.status_code == 401

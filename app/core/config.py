@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     chroma_collection: str = "contract_chunks"
     reranker_model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rerank_candidates: int = Field(default=20, ge=1)
+    users_db_path: str = "users.db"
 
 
 @lru_cache
